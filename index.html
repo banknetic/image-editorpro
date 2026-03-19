@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Riches Image Editor</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<h2>🔥 Image Editor + OCR Rewrite</h2>
+
+<input type="file" id="upload" accept="image/*">
+
+<div class="workspace">
+    <div class="canvas-wrap">
+        <canvas id="canvas"></canvas>
+    </div>
+    <aside class="panel">
+        <h3>Detected Text</h3>
+        <p class="panel-help">Click any item to select and edit it.</p>
+        <input type="text" id="detectedSearch" class="detected-search" placeholder="Search detected text...">
+        <div id="detectedList" class="detected-list"></div>
+    </aside>
+</div>
+
+<div class="controls">
+    <input type="text" id="textInput" placeholder="Enter text">
+    <input type="color" id="colorPicker" value="#ffffff">
+    <input type="number" id="fontSize" value="30" min="10" max="220">
+    <label><input type="checkbox" id="boldText"> Bold</label>
+    <label><input type="checkbox" id="italicText"> Italic</label>
+    <label><input type="checkbox" id="keepStyle" checked> Keep original style</label>
+    <button id="analyzeBtn" onclick="analyzeImageText()">Analyze Text</button>
+    <button id="replaceBtn" onclick="replaceSelectedDetectedText()">Replace Selected Text</button>
+    <button id="eraseBtn" onclick="eraseSelectedDetectedText()">Erase Selected Text</button>
+    <button id="eraseAllBtn" onclick="eraseAllDetectedText()">Erase All Detected</button>
+</div>
+
+<div class="controls">
+    <button onclick="addText()">Add Text</button>
+    <button onclick="addEmoji()">😀 Emoji</button>
+    <button onclick="addSticker()">🖼 Sticker</button>
+    <button onclick="deleteText()">Delete</button>
+    <button onclick="downloadImage()">Download</button>
+</div>
+
+<p id="status">Upload an image, then click "Analyze Text".</p>
+
+<script src="https://unpkg.com/tesseract.js@5/dist/tesseract.min.js"></script>
+<script src="script.js"></script>
+</body>
+</html>
